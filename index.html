@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MortgageIQ — Smart Mortgage Calculator</title>
+  <meta name="description" content="Calculate your monthly mortgage payments instantly with MortgageIQ. Get detailed breakdowns of principal, interest, and amortization schedules." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <span class="logo-text">MortgageIQ</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#breakdown" class="nav-link">Breakdown</a>
+        <a href="#schedule" class="nav-link">Schedule</a>
+      </nav>
+      <a href="https://github.com" target="_blank" class="github-btn" id="github-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+        View on GitHub
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Free &amp; Open Source Calculator
+    </div>
+    <h1 class="hero-title">
+      Smart Mortgage<br />
+      <span class="gradient-text">Calculator</span>
+    </h1>
+    <p class="hero-subtitle">
+      Instantly calculate your monthly payments, total interest paid,<br class="desktop-only" />
+      and full amortization schedule with stunning visual breakdowns.
+    </p>
+  </section>
+
+  <!-- Main App -->
+  <main class="app-container" id="calculator">
+
+    <!-- Input Card -->
+    <div class="card input-card">
+      <div class="card-header">
+        <h2 class="card-title">Loan Details</h2>
+        <p class="card-subtitle">Enter your mortgage information</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="principal">
+          <span class="label-icon">🏠</span>
+          Principal Amount
+        </label>
+        <div class="input-wrapper">
+          <span class="input-prefix">₹</span>
+          <input type="number" id="principal" class="form-input" placeholder="500000" min="1000" max="100000000" value="500000" />
+        </div>
+        <input type="range" id="principal-slider" class="slider" min="100000" max="10000000" step="50000" value="500000" />
+        <div class="range-labels">
+          <span>₹1L</span>
+          <span>₹1Cr</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="interest-rate">
+          <span class="label-icon">📈</span>
+          Annual Interest Rate
+        </label>
+        <div class="input-wrapper">
+          <input type="number" id="interest-rate" class="form-input" placeholder="8.5" min="0.1" max="30" step="0.1" value="8.5" />
+          <span class="input-suffix">%</span>
+        </div>
+        <input type="range" id="interest-slider" class="slider" min="1" max="20" step="0.1" value="8.5" />
+        <div class="range-labels">
+          <span>1%</span>
+          <span>20%</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="loan-term">
+          <span class="label-icon">📅</span>
+          Loan Period
+        </label>
+        <div class="input-wrapper">
+          <input type="number" id="loan-term" class="form-input" placeholder="20" min="1" max="30" value="20" />
+          <span class="input-suffix">yrs</span>
+        </div>
+        <input type="range" id="term-slider" class="slider" min="1" max="30" step="1" value="20" />
+        <div class="range-labels">
+          <span>1 yr</span>
+          <span>30 yrs</span>
+        </div>
+      </div>
+
+      <button class="calculate-btn" id="calculate-btn" onclick="calculate()">
+        <span class="btn-text">Calculate Payment</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card results-card" id="breakdown">
+
+      <!-- Monthly Payment Hero -->
+      <div class="result-hero">
+        <p class="result-label">Monthly Payment</p>
+        <div class="result-amount" id="monthly-payment">₹0</div>
+        <div class="result-meta">
+          <span class="meta-pill" id="total-payments-count">0 payments</span>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card principal-stat">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <span class="stat-label">Principal</span>
+            <span class="stat-value" id="stat-principal">₹0</span>
+          </div>
+        </div>
+        <div class="stat-card interest-stat">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <span class="stat-label">Total Interest</span>
+            <span class="stat-value" id="stat-interest">₹0</span>
+          </div>
+        </div>
+        <div class="stat-card total-stat">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-info">
+            <span class="stat-label">Total Amount</span>
+            <span class="stat-value" id="stat-total">₹0</span>
+          </div>
+        </div>
+        <div class="stat-card ratio-stat">
+          <div class="stat-icon">⚖️</div>
+          <div class="stat-info">
+            <span class="stat-label">Interest Ratio</span>
+            <span class="stat-value" id="stat-ratio">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donut Chart -->
+      <div class="chart-section">
+        <h3 class="section-title">Payment Breakdown</h3>
+        <div class="chart-container">
+          <div class="donut-wrapper">
+            <svg class="donut-chart" id="donut-chart" viewBox="0 0 200 200">
+              <circle class="donut-bg" cx="100" cy="100" r="80" />
+              <circle class="donut-principal" id="donut-principal" cx="100" cy="100" r="80"
+                stroke-dasharray="0 502.65"
+                stroke-dashoffset="125.66" />
+              <circle class="donut-interest" id="donut-interest" cx="100" cy="100" r="80"
+                stroke-dasharray="0 502.65"
+                stroke-dashoffset="125.66" />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-label">Total Cost</span>
+              <span class="donut-value" id="donut-total">₹0</span>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <span class="legend-dot principal-dot"></span>
+              <div class="legend-info">
+                <span class="legend-label">Principal</span>
+                <span class="legend-pct" id="legend-principal-pct">0%</span>
+              </div>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot interest-dot"></span>
+              <div class="legend-info">
+                <span class="legend-label">Interest</span>
+                <span class="legend-pct" id="legend-interest-pct">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bars -->
+      <div class="progress-section">
+        <div class="progress-item">
+          <div class="progress-header">
+            <span>Principal</span>
+            <span id="pb-principal-val">₹0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill principal-fill" id="pb-principal" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-header">
+            <span>Total Interest</span>
+            <span id="pb-interest-val">₹0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill interest-fill" id="pb-interest" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Amortization Schedule -->
+  <section class="schedule-section" id="schedule">
+    <div class="schedule-header">
+      <div>
+        <h2 class="section-heading">Amortization Schedule</h2>
+        <p class="section-desc">Year-by-year breakdown of your payments</p>
+      </div>
+      <button class="toggle-btn" id="toggle-schedule" onclick="toggleSchedule()">Show Schedule</button>
+    </div>
+    <div class="schedule-table-wrapper" id="schedule-wrapper" style="display:none;">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>Principal Paid</th>
+            <th>Interest Paid</th>
+            <th>Balance Remaining</th>
+            <th>Progress</th>
+          </tr>
+        </thead>
+        <tbody id="schedule-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <span class="logo-text">MortgageIQ</span>
+        </div>
+        <p class="footer-desc">Open source mortgage calculator built with ❤️</p>
+      </div>
+      <div class="footer-links">
+        <span class="footer-note">Built by Priyanshu Pandey &nbsp;·&nbsp;</span>
+        <a href="https://github.com" target="_blank" class="footer-link">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

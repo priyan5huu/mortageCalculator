@@ -1,0 +1,10 @@
+# Java compiled output
+*.class
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+*.iml
+.vscode/
